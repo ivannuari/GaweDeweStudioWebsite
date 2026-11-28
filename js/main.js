@@ -40,7 +40,7 @@ function initNavbar() {
     }
 
     // Highlight active section link
-    const sections = ["beranda", "layanan", "portofolio", "les-unity", "faq", "kontak"];
+    const sections = ["beranda", "layanan", "portofolio", "les-unity", "faq", "tentang", "kontak"];
     let currentSection = "beranda";
     for (const id of sections) {
       const el = document.getElementById(id);
@@ -328,7 +328,7 @@ function renderCourses() {
         topicSelect.value = btn.dataset.topic;
       }
       if (msgInput && btn.dataset.title) {
-        msgInput.value = `Halo Gawe Dewe Studio, saya tertarik mendaftar program les "${btn.dataset.title}". Boleh info jadwal dan biayanya?`;
+        msgInput.value = `Halo Kak Irvan (${STUDIO_CONFIG.studioName}), saya tertarik mendaftar program les "${btn.dataset.title}". Boleh info jadwal dan biayanya?`;
       }
       if (contactSection) {
         contactSection.scrollIntoView({ behavior: "smooth" });
@@ -392,24 +392,31 @@ function renderContactInfo() {
       <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="contact-item-card">
         <div class="contact-item-icon">WA</div>
         <div>
-          <div class="contact-item-label">WhatsApp Fast Response</div>
+          <div class="contact-item-label">WhatsApp &amp; Telepon (${escapeHtml(STUDIO_CONFIG.founderName)})</div>
+          <div class="contact-item-value">${escapeHtml(STUDIO_CONFIG.whatsappDisplay)}</div>
+        </div>
+      </a>
+      <a href="tel:${escapeHtml(STUDIO_CONFIG.phoneTel)}" class="contact-item-card">
+        <div class="contact-item-icon">&#9742;</div>
+        <div>
+          <div class="contact-item-label">Panggilan Telepon Langsung</div>
           <div class="contact-item-value">${escapeHtml(STUDIO_CONFIG.whatsappDisplay)}</div>
         </div>
       </a>
       <a href="mailto:${escapeHtml(STUDIO_CONFIG.email)}" class="contact-item-card">
         <div class="contact-item-icon">@</div>
         <div>
-          <div class="contact-item-label">Email Resmi Studio</div>
+          <div class="contact-item-label">Email Resmi</div>
           <div class="contact-item-value">${escapeHtml(STUDIO_CONFIG.email)}</div>
         </div>
       </a>
-      <div class="contact-item-card">
-        <div class="contact-item-icon">&#128205;</div>
+      <a href="${escapeHtml(STUDIO_CONFIG.itchIoUrl)}" target="_blank" rel="noopener noreferrer" class="contact-item-card">
+        <div class="contact-item-icon">itch</div>
         <div>
-          <div class="contact-item-label">Lokasi &amp; Mode Kelas</div>
-          <div class="contact-item-value">${escapeHtml(STUDIO_CONFIG.location)}</div>
+          <div class="contact-item-label">Katalog Game itch.io</div>
+          <div class="contact-item-value">gawe-dewe-studios.itch.io &nearr;</div>
         </div>
-      </div>
+      </a>
     `;
   }
 
