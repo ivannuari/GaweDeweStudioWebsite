@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembuat Kebijakan Privasi Game Android — Gawe Dewe Studio</title>
+  <meta name="description" content="Generator halaman Kebijakan Privasi (Privacy Policy) khusus game Android buatan Gawe Dewe Studio yang siap dipasang ke Google Play Console." />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/privacy.css" />
+</head>
+<body>
+  <div class="ambient-glow ambient-glow-top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-mid" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Kembali ke Gawe Dewe Studio">
+        <img src="assets/images/logo.png" alt="Logo Gawe Dewe Studio" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">GAWE DEWE</span>
+          <span class="brand-sub">STUDIO</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <a href="privacy-policy.html" class="btn btn-outline btn-sm">Lihat Halaman Publik</a>
+        <a href="index.html" class="btn btn-primary btn-sm">&larr; Beranda Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="privacy-page-main">
+    <div class="container">
+      <div class="generator-header">
+        <span class="section-tag">DEVELOPER TOOL • GOOGLE PLAY READY</span>
+        <h1 class="section-title">Pembuat <span class="text-gradient">Kebijakan Privasi</span> Game Android</h1>
+        <p class="section-subtitle" style="max-width: 780px;">
+          Masukkan nama game Android Anda dan centang fitur/SDK yang digunakan di Unity. Alat ini langsung menghasilkan <strong>Link URL Siap Pakai untuk Google Play Console</strong> maupun file HTML mandiri!
+        </p>
+      </div>
+
+      <div class="generator-grid">
+        <!-- Left Column: Configuration Form -->
+        <aside class="generator-panel">
+          <h3>Pengaturan Game Android</h3>
+          <p class="panel-sub">Sesuaikan detail game yang akan dirilis ke Google Play Store.</p>
+
+          <form id="privacy-gen-form" onsubmit="return false;">
+            <div class="form-group">
+              <label for="gen-game">Nama Game Android</label>
+              <input type="text" id="gen-game" placeholder="Contoh: Legend of Pegadingan: Eternal Run" value="" />
+            </div>
+
+            <div class="form-group">
+              <label for="gen-pkg">Package Name / Application ID (Opsional)</label>
+              <input type="text" id="gen-pkg" placeholder="Contoh: com.gawedewestudio.pegadingan" value="" />
+            </div>
+
+            <div class="form-group">
+              <label for="gen-lang">Bahasa Kebijakan Privasi</label>
+              <select id="gen-lang">
+                <option value="en" selected>English (Rekomendasi Google Play Console)</option>
+                <option value="both">Bilingual (English + Bahasa Indonesia)</option>
+                <option value="id">Bahasa Indonesia Saja</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="gen-audience">Target Usia Pemain</label>
+              <select id="gen-audience">
+                <option value="everyone" selected>Semua Umur / Termasuk Anak &amp; Pelajar (Families Safe)</option>
+                <option value="general">Umum / Remaja &amp; Dewasa (13+)</option>
+              </select>
+            </div>
+
+            <span class="gen-section-label">Mode Data &amp; Izin Khusus</span>
+            <div class="checkbox-grid">
+              <label class="check-card">
+                <input type="checkbox" id="gen-offline" />
+                <span>
+                  <span class="check-card-title">100% Game Offline (Tanpa Pengumpulan Data / SDK)</span>
+                  <span class="check-card-desc">Centang jika game murni offline tanpa iklan dan tanpa analitik.</span>
+                </span>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" id="gen-camera" />
+                <span>
+                  <span class="check-card-title">Izin Kamera / Augmented Reality (AR)</span>
+                  <span class="check-card-desc">Wajib dicentang untuk aplikasi/game Unity AR yang memakai kamera.</span>
+                </span>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" id="gen-iap" />
+                <span>
+                  <span class="check-card-title">In-App Purchases (Google Play Billing)</span>
+                  <span class="check-card-desc">Centang jika ada pembelian item/koin berbayar di dalam game.</span>
+                </span>
+              </label>
+            </div>
+
+            <span class="gen-section-label">Layanan Pihak Ketiga / SDK yang Dipakai</span>
+            <div class="checkbox-grid">
+              <label class="check-card">
+                <input type="checkbox" name="sdk" value="gplay" checked />
+                <span>
+                  <span class="check-card-title">Google Play Services</span>
+                  <span class="check-card-desc">Standar untuk hampir semua game yang rilis di Google Play Store.</span>
+                </span>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="sdk" value="admob" />
+                <span>
+                  <span class="check-card-title">Google AdMob</span>
+                  <span class="check-card-desc">Penayangan iklan banner, interstitial, atau rewarded video AdMob.</span>
+                </span>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="sdk" value="unity_ads" />
+                <span>
+                  <span class="check-card-title">Unity Ads</span>
+                  <span class="check-card-desc">Jaringan iklan bawaan dari ekosistem Unity Monetization.</span>
+                </span>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="sdk" value="unity_analytics" />
+                <span>
+                  <span class="check-card-title">Unity Analytics</span>
+                  <span class="check-card-desc">Analitik gameplay &amp; performa perangkat dari Unity Gaming Services.</span>
+                </span>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="sdk" value="firebase" />
+                <span>
+                  <span class="check-card-title">Firebase Analytics / Crashlytics</span>
+                  <span class="check-card-desc">Pelaporan crash otomatis dan statistik pengguna Firebase.</span>
+                </span>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="sdk" value="play_games" />
+                <span>
+                  <span class="check-card-title">Google Play Games Services</span>
+                  <span class="check-card-desc">Login Google Play Games, Leaderboard, Cloud Save, atau Achievement.</span>
+                </span>
+              </label>
+            </div>
+
+            <span class="gen-section-label">Identitas Developer &amp; Tanggal</span>
+            <div class="form-group">
+              <label for="gen-dev">Nama Studio / Developer</label>
+              <input type="text" id="gen-dev" value="Gawe Dewe Studio (Irvan Nuari Nugroho)" />
+            </div>
+
+            <div class="form-group">
+              <label for="gen-email">Email Kontak Privasi</label>
+              <input type="email" id="gen-email" value="irvannuarinugroho@gmail.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="gen-date">Tanggal Berlaku (Effective Date)</label>
+              <input type="date" id="gen-date" />
+            </div>
+          </form>
+        </aside>
+
+        <!-- Right Column: Shareable URL + Live Document Preview -->
+        <div>
+          <div class="export-box">
+            <h4>Link URL Siap Pakai untuk Google Play Console</h4>
+            <p>
+              Setelah website Anda di-publish ke GitHub Pages, cukup salin URL di bawah ini dan tempelkan langsung ke kolom <strong>Privacy Policy URL</strong> di Google Play Console!
+            </p>
+
+            <div class="url-copy-row">
+              <input type="text" id="generated-playstore-url" readonly aria-label="Generated Privacy Policy URL" />
+              <button type="button" id="copy-url-btn" class="btn btn-primary btn-sm">Salin Link URL</button>
+            </div>
+
+            <div class="export-actions-row">
+              <a id="open-generated-url" href="privacy-policy.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                Buka Halaman Hasil &nearr;
+              </a>
+              <button type="button" id="download-html-btn" class="btn btn-outline btn-sm">
+                Download File .HTML Mandiri
+              </button>
+              <button type="button" id="copy-text-btn" class="btn btn-outline btn-sm">
+                Salin Teks Dokumen
+              </button>
+              <span id="copy-toast" class="toast-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <!-- Live Document Preview -->
+          <article class="policy-paper preview-paper">
+            <span class="policy-header-badge">LIVE PREVIEW DOKUMEN</span>
+            <h1 id="preview-doc-title">Privacy Policy</h1>
+            <div class="policy-meta-bar" id="preview-doc-meta"></div>
+            <div class="policy-content" id="preview-doc-content"></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/logo.png" alt="Logo Gawe Dewe Studio" class="footer-logo" />
+        <div>
+          <div class="footer-title">Gawe Dewe Studio — Irvan Nuari Nugroho</div>
+          <p class="footer-tagline">Android Privacy Policy Generator.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Beranda Studio</a>
+        <a href="privacy-policy.html">Kebijakan Privasi Umum</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Gawe Dewe Studio &bull; Irvan Nuari Nugroho.</p>
+    </div>
+  </footer>
+
+  <script src="js/privacy.js"></script>
+</body>
+</html>

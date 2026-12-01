@@ -1,0 +1,312 @@
+/* ==========================================================================
+   GAWE DEWE STUDIO — PRIVACY POLICY & GENERATOR STYLES
+   ========================================================================== */
+
+.privacy-page-main {
+  padding: 7.2rem 0 4.5rem;
+  min-height: calc(100vh - 140px);
+}
+
+/* Public Policy Document Container */
+.policy-doc-wrapper {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.policy-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.lang-switch {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lang-btn.active {
+  background: var(--gold-400);
+  color: #090a0f;
+}
+
+.policy-paper {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 2.8rem 3rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.policy-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--gold-400);
+  background: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  padding: 0.32rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.policy-paper h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+  line-height: 1.2;
+  margin-bottom: 0.55rem;
+}
+
+.policy-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.5rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.8rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.policy-meta-bar strong {
+  color: var(--text-secondary);
+}
+
+.policy-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  color: var(--gold-400);
+  margin: 1.85rem 0 0.65rem;
+}
+
+.policy-content h2:first-child {
+  margin-top: 0;
+}
+
+.policy-content p {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  margin-bottom: 0.9rem;
+  line-height: 1.72;
+}
+
+.policy-content ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.policy-content li {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.policy-content a {
+  color: var(--gold-400);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.policy-content strong {
+  color: var(--text-main);
+}
+
+.policy-divider {
+  margin: 2.5rem 0;
+  border: none;
+  border-top: 1px dashed rgba(250, 204, 21, 0.3);
+}
+
+/* ==========================================================================
+   GENERATOR PAGE LAYOUT
+   ========================================================================== */
+.generator-header {
+  margin-bottom: 2.2rem;
+}
+
+.generator-grid {
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.generator-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.8rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.generator-panel h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin-bottom: 0.3rem;
+}
+
+.panel-sub {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 1.35rem;
+}
+
+.gen-section-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+  margin: 1.35rem 0 0.65rem;
+}
+
+.checkbox-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.check-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.68rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(9, 11, 17, 0.65);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.check-card:hover {
+  border-color: rgba(250, 204, 21, 0.35);
+}
+
+.check-card input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  accent-color: var(--gold-400);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.check-card-title {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.check-card-desc {
+  display: block;
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Output URL & Export Bar */
+.export-box {
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.11) 0%, rgba(15, 19, 30, 0.95) 70%);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 1.45rem 1.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.export-box h4 {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  margin-bottom: 0.3rem;
+  color: var(--gold-400);
+}
+
+.export-box p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.9rem;
+}
+
+.url-copy-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.url-copy-row input {
+  flex: 1;
+  padding: 0.68rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(6, 8, 13, 0.9);
+  color: var(--gold-400);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.export-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.toast-status {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--emerald-400);
+  margin-left: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.toast-status.show {
+  opacity: 1;
+}
+
+.preview-paper {
+  padding: 2.1rem 2.3rem;
+}
+
+@media (max-width: 1024px) {
+  .generator-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .policy-paper {
+    padding: 1.65rem 1.35rem;
+  }
+
+  .url-copy-row {
+    flex-direction: column;
+  }
+}
