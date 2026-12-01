@@ -3,7 +3,7 @@
  * DATA KONFIGURASI WEBSITE — GAWE DEWE STUDIO (IRVAN NUARI NUGROHO)
  * ============================================================================
  * Anda dapat dengan mudah mengubah profil, kontak, menambah/mengedit daftar game,
- * maupun menyesuaikan paket les Unity langsung dari file ini!
+ * maupun menyesuaikan paket les privat Unity & Roblox langsung dari file ini!
  */
 
 const STUDIO_CONFIG = {
@@ -118,7 +118,7 @@ const PORTFOLIO_GAMES = [
       "Visualisasi struktur molekul 3D menggunakan kamera Augmented Reality (AR)",
       "Materi pembelajaran interaktif yang terstruktur & mudah dipahami pelajar",
       "Fitur latihan/evaluasi pemahaman langsung di dalam aplikasi",
-      "Contoh nyata penerapan Unity untuk media edukasi & tugas akhir"
+      "Contoh nyata layanan pembuatan media edukasi & AR di Gawe Dewe Studio"
     ],
     tech: ["Unity 3D", "Augmented Reality", "C#", "Android APK"],
     playUrl: "https://gawe-dewe-studios.itch.io/senyawa-turunan-alkana-ar"
@@ -158,7 +158,7 @@ const PORTFOLIO_GAMES = [
       "Stage kreatif dengan tingkat kesulitan bertahap & mekanik co-op",
       "Checkpoint otomatis per stage dan indikator progres pemain di layar",
       "Kustomisasi trail karakter & sistem reward pemain",
-      "Arsitektur ModuleScript Luau yang rapi dan responsif"
+      "Materi favorit di kelas Les Private Roblox Studio"
     ],
     tech: ["Roblox Studio", "Luau", "TweenService", "Custom UI"],
     playUrl: "#kontak"
@@ -185,66 +185,84 @@ const PORTFOLIO_GAMES = [
   }
 ];
 
-const UNITY_COURSES = [
+const PRIVATE_COURSES = [
   {
-    level: "LEVEL 01 • PEMULA",
-    title: "Unity Starter (Zero to Hero)",
+    engine: "Unity Engine",
+    level: "UNITY ENGINE • PEMULA",
+    title: "Les Private Unity — Starter (Zero to Hero)",
     meta: "8x Pertemuan • @90 Menit • Privat 1-on-1",
     recommended: false,
-    topicValue: "Daftar Les Unity - Paket Pemula (Starter)",
-    description: "Cocok untuk pelajar atau pemula yang belum pernah membuat game atau belum punya dasar coding sama sekali.",
+    topicValue: "Les Private Unity Engine - Paket Pemula (Starter)",
+    description: "Cocok untuk pelajar atau pemula yang belum pernah membuat game atau belum punya dasar coding sama sekali di Unity Engine.",
     syllabus: [
-      "Pengenalan antarmuka Unity Editor, Scene, & Asset",
+      "Pengenalan antarmuka Unity Editor, Scene, GameObject, & Asset",
       "Dasar pemrograman C# dari nol (Variabel, Fungsi, Kondisi, Loop)",
-      "Input pemain, Rigidbody Physics, & deteksi Collision",
-      "Membuat & mem-build 2 mini-game 2D pertamamu sampai selesai"
+      "Input pemain, Rigidbody Physics, animasi dasar, & Collision",
+      "Praktik membuat & mem-build 2 mini-game 2D pertamamu sampai jadi"
     ]
   },
   {
-    level: "LEVEL 02 • FAVORIT",
-    title: "Game Developer 2D & 3D",
-    meta: "12x Pertemuan • @90 Menit • Privat / Kelompok Kecil",
+    engine: "Unity Engine",
+    level: "UNITY ENGINE • FAVORIT",
+    title: "Les Private Unity — Game Dev 2D/3D/AR & Tugas Akhir",
+    meta: "12x Pertemuan / Fleksibel • Privat 1-on-1",
     recommended: true,
-    topicValue: "Daftar Les Unity - Paket Game Dev 2D/3D (Intermediate)",
-    description: "Paket lengkap merancang game utuh dari konsep, animasi karakter, AI musuh, UI menu, hingga siap di-export ke PC/Android & rilis ke itch.io.",
+    topicValue: "Les Private Unity Engine - Game Dev 2D/3D/AR & Tugas Akhir",
+    description: "Bimbingan komprehensif merancang game 2D/3D utuh, edugame media pembelajaran, aplikasi Augmented Reality (AR), maupun pendampingan skripsi/lomba.",
     syllabus: [
-      "Character Controller 2D & 3D + sistem Animator State",
-      "Pembuatan AI musuh, sistem Health, Score, & Inventory",
+      "Character Controller 2D/3D, Animator State, & AI Musuh",
+      "Sistem Health, Score, Kuis Interaktif, Inventory, atau Kamera AR",
       "Desain Main Menu, HUD responsif, Audio Manager, & Save Data",
-      "Proyek akhir: 1 game orisinal siap masuk portofolio / itch.io"
+      "Build final (.APK Android / .EXE PC / WebGL) siap rilis ke itch.io"
     ]
   },
   {
-    level: "CUSTOM • MENTORING",
-    title: "Privat Tugas Akhir / Edugame / AR",
-    meta: "Jadwal Fleksibel • Kurikulum Sesuai Target",
+    engine: "Roblox Studio",
+    level: "ROBLOX STUDIO • PEMULA",
+    title: "Les Private Roblox Studio — World & Obby Creator",
+    meta: "8x Pertemuan • @90 Menit • Privat 1-on-1",
     recommended: false,
-    topicValue: "Daftar Les Unity - Privat Custom Project / Tugas Akhir",
-    description: "Pendampingan intensif bersama Irvan Nuari Nugroho untuk tugas akhir kuliah/skripsi, media pembelajaran interaktif, Augmented Reality (AR), atau lomba.",
+    topicValue: "Les Private Roblox Studio - World & Obby Creator (Pemula)",
+    description: "Sangat seru untuk anak-anak, pelajar SMP/SMA, maupun pemula yang ingin membuat map permainan sendiri di Roblox dan dimainkan bersama teman!",
     syllabus: [
-      "Bedah ide & perencanaan arsitektur game sesuai deadline",
-      "Debugging, optimasi performa, & perapihan struktur kode C#",
-      "Integrasi fitur khusus (Media Edukasi, Kuis HOTS, AR Android, dll.)",
-      "Panduan build APK/EXE, pengujian perangkat, dan publikasi itch.io"
+      "Pengenalan Roblox Studio, 3D Modeling Part, Material, & Terrain",
+      "Dasar bahasa scripting Luau dengan logika yang ramah pemula",
+      "Membuat rintangan Obby interaktif (Kill Brick, Moving Platform, Checkpoint)",
+      "Publish game pertamamu langsung ke akun Roblox agar bisa dimainkan publik"
+    ]
+  },
+  {
+    engine: "Roblox Studio",
+    level: "ROBLOX STUDIO • LANJUTAN",
+    title: "Les Private Roblox Studio — Luau Scripting & Game System",
+    meta: "12x Pertemuan • @90 Menit • Privat 1-on-1",
+    recommended: true,
+    topicValue: "Les Private Roblox Studio - Luau Scripting & Game System",
+    description: "Naik level membuat mekanik game Roblox yang lebih lengkap seperti genre Tycoon, Simulator, Co-op Adventure, dan penyimpanan data pemain.",
+    syllabus: [
+      "Pemrograman Luau menengah (Events, RemoteEvent Client-Server, ModuleScript)",
+      "Membuat sistem mata uang dalam game, Shop UI, & Leaderboard",
+      "Penyimpanan progres pemain otomatis menggunakan Roblox DataStore",
+      "Optimasi multiplayer, efek Tweening/Partikel, & monetisasi Gamepass dasar"
     ]
   }
 ];
 
 const FAQ_ITEMS = [
   {
-    question: "Apakah pemula yang belum pernah coding sama sekali bisa ikut les Unity?",
-    answer: "Sangat bisa! Mayoritas siswa memulai dari nol. Materi dasar C# dan logika pemrograman diajarkan langsung oleh Irvan Nuari Nugroho secara perlahan sambil dipraktikkan ke objek visual di dalam game, sehingga jauh lebih seru dan mudah dipahami."
+    question: "Game seperti apa saja yang bisa dipesan melalui Jasa Pembuatan Game Unity?",
+    answer: "Kami melayani pembuatan berbagai jenis game menggunakan Unity Engine, mulai dari game edukasi / media pembelajaran sekolah & kampus, kuis interaktif, aplikasi Augmented Reality (AR) di Android, game 2D/3D kasual (platformer, endless runner, puzzle, simulasi), hingga prototype proyek penelitian dan lomba."
   },
   {
-    question: "Apakah bisa bimbingan membuat game edukasi atau Augmented Reality (AR) untuk skripsi/tugas akhir?",
-    answer: "Tentu bisa! Gawe Dewe Studio telah berpengalaman mengembangkan berbagai proyek edugame, kuis interaktif (HOTS), hingga aplikasi Augmented Reality (seperti Senyawa Turunan Alkana AR & Sneakers AR di itch.io). Kurikulum privat bisa disesuaikan penuh dengan topik tugas akhirmu."
+    question: "Bagaimana sistem dan biaya Jasa Pembuatan Game di Gawe Dewe Studio?",
+    answer: "Biaya dan durasi pengerjaan menyesuaikan tingkat kerumitan mekanik, jumlah level/materi, serta target platform (Android APK, Windows PC, atau WebGL). Silakan hubungi kami via WhatsApp di 0811-1122-590 untuk diskusi konsep gratis dan estimasi pengerjaannya."
   },
   {
-    question: "Apakah kelas dilakukan secara Online atau Offline (Tatap Muka)?",
-    answer: "Fleksibel! Kelas tersedia secara Online interaktif (via Google Meet / Zoom / Discord dengan screen-sharing langsung) sehingga bisa diikuti dari mana saja, maupun tatap muka sesuai kesepakatan lokasi dan jadwal."
+    question: "Apakah pemula atau anak sekolah yang belum pernah coding bisa ikut Les Private Unity atau Roblox Studio?",
+    answer: "Sangat bisa! Karena sistemnya Les Private (1-on-1), materi diajarkan perlahan dari nol menyesuaikan usia dan kecepatan tangkap siswa. Untuk anak-anak & remaja awal biasanya sangat cepat antusias di Roblox Studio maupun Unity 2D, sedangkan pelajar SMA/mahasiswa sering memilih Unity 2D/3D/AR."
   },
   {
-    question: "Bagaimana cara mendaftar les atau menghubungi Irvan Nuari Nugroho?",
-    answer: "Anda bisa langsung menghubungi melalui WhatsApp / Telepon di nomor 0811-1122-590, mengirim email ke irvannuarinugroho@gmail.com, atau mengisi formulir cepat di bagian bawah website ini."
+    question: "Apakah Les Private dilakukan secara Online atau Tatap Muka?",
+    answer: "Fleksibel! Les private tersedia secara Online interaktif (via Google Meet / Zoom / Discord dengan screen-sharing langsung) sehingga bisa diikuti dari kota mana saja, maupun tatap muka sesuai kesepakatan lokasi dan jadwal bersama Irvan Nuari Nugroho."
   }
 ];

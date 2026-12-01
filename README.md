@@ -1,12 +1,9 @@
-# Gawe Dewe Studio — Official Portfolio & Unity Academy Website
+# Gawe Dewe Studio — Portofolio, Jasa Pembuatan Game Unity, & Les Privat Game Dev
 
-Website portofolio resmi **Gawe Dewe Studio**, studio pengembangan game independen menggunakan **Unity** dan **Roblox Studio**, sekaligus penyedia layanan les/mentoring pembuatan game menggunakan **Unity**.
-
-## Fitur Utama
-- **Identitas Visual Gawe Dewe Studio**: Menggunakan palet warna Obsidian, Gold/Amber, dan Putih yang selaras dengan emblem resmi studio, lengkap dengan partikel latar interaktif.
-- **Showcase Portofolio Game (Filter & Modal Detail)**: Filter instan antara karya **Unity Engine** dan **Roblox Studio**, lengkap dengan popup detail mekanik dan teknologi yang digunakan.
-- **Halaman Program Les Unity**: Penjelasan metode belajar *project-based*, alur belajar 4 tahap, dan 3 pilihan paket kelas yang langsung terhubung ke formulir konsultasi WhatsApp/Email.
-- **Mudah Dikustomisasi (Tanpa Build Step)**: Seluruh daftar game, paket kelas, FAQ, nomor WhatsApp, dan email dapat diubah langsung melalui [`js/data.js`](js/data.js). Siap di-deploy langsung ke **GitHub Pages**, **Netlify**, atau **Cloudflare Pages**.
+Website resmi **Gawe Dewe Studio** oleh **Irvan Nuari Nugroho**:
+1. **Portofolio Game**: Showcase karya game yang dikembangkan menggunakan **Unity Engine** (rilis di [gawe-dewe-studios.itch.io](https://gawe-dewe-studios.itch.io/)) dan **Roblox Studio**.
+2. **Jasa Pembuatan Game (Unity Engine)**: Layanan pembuatan game custom 2D, 3D, Media Pembelajaran/Edugame, Kuis Interaktif, hingga Augmented Reality (AR) untuk Android, PC, dan WebGL.
+3. **Les Private Membuat Game (Unity Engine & Roblox Studio)**: Bimbingan privat 1-on-1 belajar membuat game dari nol menggunakan **Unity Engine (C#)** maupun **Roblox Studio (Luau)**.
 
 ## Struktur Folder
 ```text
@@ -15,17 +12,8 @@ GaweDeweStudioWebsite/
 ├── css/
 │   └── style.css               # Desain & responsive layout
 ├── js/
-│   ├── data.js                 # Konfigurasi kontak, data game, paket les, & FAQ
-│   └── main.js                 # Logika filter, modal, animasi, & form WhatsApp
+│   ├── data.js                 # Konfigurasi kontak, portofolio game, paket les privat, & FAQ
+│   └── main.js                 # Logika filter, modal, animasi, & form konsultasi WhatsApp
 └── assets/
-    └── images/
-        ├── logo.png            # Logo transparan Gawe Dewe Studio
-        ├── favicon.png         # Icon tab browser
-        └── ...                 # Gambar cover portofolio game & kelas
+    └── images/                 # Logo transparan, foto profil, & gambar cover game
 ```
-
-## Cara Mengubah Data Portofolio & Kontak
-Buka file `js/data.js`:
-1. **`STUDIO_CONFIG`**: Ganti `whatsappNumber`, `whatsappDisplay`, `email`, dan link sosial media.
-2. **`PORTFOLIO_GAMES`**: Tambah atau ubah objek game (judul, `engine`: `"Unity"` atau `"Roblox Studio"`, gambar di `assets/images/`, deskripsi, dan `playUrl`).
-3. **`UNITY_COURSES`**: Sesuaikan nama paket kelas, jumlah pertemuan, dan materi silabus.

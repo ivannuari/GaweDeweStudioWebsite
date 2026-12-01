@@ -240,11 +240,11 @@ ul {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.2rem;
 }
 
 .nav-link {
-  font-size: 0.93rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-secondary);
   transition: color 0.2s ease;
@@ -410,6 +410,13 @@ ul {
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-secondary);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.pillar-chip-link:hover {
+  border-color: var(--border-gold);
+  color: var(--gold-400);
+  transform: translateY(-2px);
 }
 
 .pillar-icon {
@@ -1052,7 +1059,107 @@ ul {
 }
 
 /* ==========================================================================
-   MENTORING / LES UNITY SECTION
+   JASA PEMBUATAN GAME UNITY SECTION
+   ========================================================================== */
+.dev-service-hero {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 2.8rem;
+  align-items: center;
+}
+
+.dev-types-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.dev-type-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.dev-type-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-3px);
+}
+
+.dev-type-card h4 {
+  font-size: 0.98rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-main);
+}
+
+.dev-type-card p {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.dev-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.dev-showcase-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.dev-showcase-box img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.dev-Process-card {
+  padding: 1.5rem 1.65rem;
+}
+
+.dev-Process-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  color: var(--gold-400);
+  margin-bottom: 0.9rem;
+}
+
+.dev-steps-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.dev-steps-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.dev-steps-list li span {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(250, 204, 21, 0.16);
+  color: var(--gold-400);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+/* ==========================================================================
+   MENTORING / LES UNITY & ROBLOX SECTION
    ========================================================================== */
 .mentoring-hero {
   display: grid;
@@ -1205,6 +1312,20 @@ ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.6rem;
+}
+
+.courses-grid-2col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.course-filters {
+  margin-bottom: 2rem;
+}
+
+.course-level-roblox {
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--sky-400);
+  border: 1px solid rgba(56, 189, 248, 0.32);
 }
 
 .course-card {
@@ -1737,6 +1858,7 @@ ul {
 @media (max-width: 992px) {
   .hero-grid,
   .mentoring-hero,
+  .dev-service-hero,
   .contact-wrapper,
   .about-card {
     grid-template-columns: 1fr;
@@ -1767,7 +1889,8 @@ ul {
   }
 
   .services-grid,
-  .courses-grid {
+  .courses-grid,
+  .courses-grid-2col {
     grid-template-columns: 1fr;
   }
 
@@ -1776,13 +1899,13 @@ ul {
   }
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .nav-actions .btn-outline {
     display: none;
   }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1060px) {
   .nav-actions .btn {
     display: none;
   }
@@ -1836,6 +1959,7 @@ ul {
   }
 
   .portfolio-grid,
+  .dev-types-grid,
   .roadmap-strip,
   .form-actions,
   .about-info-grid {

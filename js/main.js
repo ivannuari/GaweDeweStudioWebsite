@@ -10,7 +10,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeroParticles();
   renderPortfolio("all");
   initPortfolioFilters();
-  renderCourses();
+  renderCourses("all");
+  initCourseFilters();
+  initQuickInquiryButtons();
   renderFAQ();
   renderContactInfo();
   initContactForm();
@@ -39,8 +41,17 @@ function initNavbar() {
       navbar.classList.remove("scrolled");
     }
 
-    // Highlight active section link
-    const sections = ["beranda", "layanan", "portofolio", "les-unity", "faq", "tentang", "kontak"];
+    // Highlight active section link in exact page order
+    const sections = [
+      "beranda",
+      "layanan",
+      "portofolio",
+      "jasa-game",
+      "les-privat",
+      "faq",
+      "tentang",
+      "kontak"
+    ];
     let currentSection = "beranda";
     for (const id of sections) {
       const el = document.getElementById(id);
@@ -105,7 +116,6 @@ function initHeroParticles() {
   const draw = () => {
     ctx.clearRect(0, 0, width, height);
 
-    // Subtle perspective grid lines reminiscent of Unity/Roblox Studio scene view
     ctx.strokeStyle = "rgba(255, 255, 255, 0.024)";
     ctx.lineWidth = 1;
     const step = 64;
@@ -122,7 +132,6 @@ function initHeroParticles() {
       ctx.stroke();
     }
 
-    // Floating golden embers
     for (const p of particles) {
       p.x += p.vx;
       p.y += p.vy;
@@ -159,7 +168,7 @@ function initPortfolioFilters() {
     countRoblox.textContent = PORTFOLIO_GAMES.filter((g) => g.engine === "Roblox Studio").length;
   }
 
-  const buttons = document.querySelectorAll(".filter-btn");
+  const buttons = document.querySelectorAll("#portofolio .filter-btn");
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
       buttons.forEach((b) => {
@@ -294,48 +303,89 @@ function initModalEvents() {
   });
 }
 
-/* Render Unity Courses */
-function renderCourses() {
+/* Helper to prefill contact form and scroll smoothly */
+function prefillAndScrollContact(topic, message) {
+  const topicSelect = document.getElementById("inquiry-topic");
+  const msgInput = document.getElementById("inquiry-message");
+  const contactSection = document.getElementById("kontak");
+
+  if (topicSelect && topic) {
+    topicSelect.value = topic;
+  }
+  if (msgInput && message) {
+    msgInput.value = message;
+  }
+  if (contactSection) {
+    contactSection.scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => {
+      document.getElementById("sender-name")?.focus();
+    }, 600);
+  }
+}
+
+/* Quick Inquiry Buttons (e.g. Jasa Pembuatan Game CTA) */
+function initQuickInquiryButtons() {
+  document.querySelectorAll(".quick-inquiry-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      prefillAndScrollContact(btn.dataset.topic, btn.dataset.msg);
+    });
+  });
+}
+
+/* Course Filters & Rendering (Unity Engine & Roblox Studio) */
+function initCourseFilters() {
+  const buttons = document.querySelectorAll(".course-filter-btn");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      buttons.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderCourses(btn.dataset.courseFilter || "all");
+    });
+  });
+}
+
+function renderCourses(engineFilter = "all") {
   const grid = document.getElementById("courses-grid");
   if (!grid) return;
 
-  grid.innerHTML = UNITY_COURSES.map((course) => {
-    const syllabusHtml = course.syllabus
-      .map((item) => `<li>${escapeHtml(item)}</li>`)
-      .join("");
+  const coursesSource =
+    typeof PRIVATE_COURSES !== "undefined" ? PRIVATE_COURSES : [];
+  const filtered =
+    engineFilter === "all"
+      ? coursesSource
+      : coursesSource.filter((c) => c.engine === engineFilter);
 
-    return `
-      <article class="course-card ${course.recommended ? "recommended" : ""} reveal visible">
-        <span class="course-level">${escapeHtml(course.level)}</span>
-        <h4>${escapeHtml(course.title)}</h4>
-        <div class="course-meta">${escapeHtml(course.meta)}</div>
-        <p class="course-desc">${escapeHtml(course.description)}</p>
-        <ul class="course-syllabus">${syllabusHtml}</ul>
-        <button type="button" class="btn ${course.recommended ? "btn-primary" : "btn-outline"} btn-block select-course-btn" data-topic="${escapeHtml(course.topicValue)}" data-title="${escapeHtml(course.title)}">
-          Pilih Paket &amp; Konsultasi
-        </button>
-      </article>
-    `;
-  }).join("");
+  grid.innerHTML = filtered
+    .map((course) => {
+      const isRoblox = course.engine === "Roblox Studio";
+      const badgeClass = isRoblox ? "course-level course-level-roblox" : "course-level";
+      const syllabusHtml = course.syllabus
+        .map((item) => `<li>${escapeHtml(item)}</li>`)
+        .join("");
+
+      return `
+        <article class="course-card ${course.recommended ? "recommended" : ""} reveal visible">
+          <span class="${badgeClass}">${escapeHtml(course.level)}</span>
+          <h4>${escapeHtml(course.title)}</h4>
+          <div class="course-meta">${escapeHtml(course.meta)}</div>
+          <p class="course-desc">${escapeHtml(course.description)}</p>
+          <ul class="course-syllabus">${syllabusHtml}</ul>
+          <button type="button" class="btn ${course.recommended ? "btn-primary" : "btn-outline"} btn-block select-course-btn" data-topic="${escapeHtml(course.topicValue)}" data-title="${escapeHtml(course.title)}">
+            Daftar Les Privat &amp; Konsultasi
+          </button>
+        </article>
+      `;
+    })
+    .join("");
 
   grid.querySelectorAll(".select-course-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const topicSelect = document.getElementById("inquiry-topic");
-      const msgInput = document.getElementById("inquiry-message");
-      const contactSection = document.getElementById("kontak");
-
-      if (topicSelect && btn.dataset.topic) {
-        topicSelect.value = btn.dataset.topic;
-      }
-      if (msgInput && btn.dataset.title) {
-        msgInput.value = `Halo Kak Irvan (${STUDIO_CONFIG.studioName}), saya tertarik mendaftar program les "${btn.dataset.title}". Boleh info jadwal dan biayanya?`;
-      }
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: "smooth" });
-        setTimeout(() => {
-          document.getElementById("sender-name")?.focus();
-        }, 600);
-      }
+      const msg = `Halo Kak Irvan (${STUDIO_CONFIG.studioName}), saya tertarik mendaftar "${btn.dataset.title}". Boleh info jadwal kosong dan biayanya?`;
+      prefillAndScrollContact(btn.dataset.topic, msg);
     });
   });
 }
@@ -353,7 +403,7 @@ function renderFAQ() {
           <span>${escapeHtml(item.question)}</span>
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer" style="max-height: ${isOpen ? "240px" : "0px"}">
+        <div class="faq-answer" style="max-height: ${isOpen ? "260px" : "0px"}">
           <div class="faq-answer-inner">${escapeHtml(item.answer)}</div>
         </div>
       </div>
@@ -437,7 +487,7 @@ function initContactForm() {
   if (!form) return;
 
   const buildPayload = () => {
-    const name = document.getElementById("sender-name").value.trim() || "Calon Siswa / Partner";
+    const name = document.getElementById("sender-name").value.trim() || "Calon Klien / Siswa";
     const topic = document.getElementById("inquiry-topic").value;
     const message = document.getElementById("inquiry-message").value.trim();
     return { name, topic, message };
@@ -446,7 +496,7 @@ function initContactForm() {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const { name, topic, message } = buildPayload();
-    const text = `Halo *${STUDIO_CONFIG.studioName}*!\n\nNama: ${name}\nKeperluan: ${topic}\n\nPesan:\n${message}`;
+    const text = `Halo *${STUDIO_CONFIG.studioName}*!\n\nNama: ${name}\nLayanan: ${topic}\n\nPesan:\n${message}`;
     const url = `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   });
@@ -456,7 +506,7 @@ function initContactForm() {
       if (!form.reportValidity()) return;
       const { name, topic, message } = buildPayload();
       const subject = `[${STUDIO_CONFIG.studioName}] ${topic} - ${name}`;
-      const body = `Halo ${STUDIO_CONFIG.studioName},\n\nNama: ${name}\nKeperluan: ${topic}\n\nPesan:\n${message}`;
+      const body = `Halo ${STUDIO_CONFIG.studioName},\n\nNama: ${name}\nLayanan: ${topic}\n\nPesan:\n${message}`;
       window.location.href = `mailto:${STUDIO_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   }
