@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembuat Persyaratan Layanan (Terms of Service) Game Android — Gawe Dewe Studio</title>
+  <meta name="description" content="Generator URL Persyaratan Layanan tingkat aplikasi dan Status Pedagang (Trader Status &amp; Terms of Service) untuk Google Play Console." />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/privacy.css" />
+</head>
+<body>
+  <div class="ambient-glow ambient-glow-top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-mid" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Kembali ke Gawe Dewe Studio">
+        <img src="assets/images/logo.png" alt="Logo Gawe Dewe Studio" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">GAWE DEWE</span>
+          <span class="brand-sub">STUDIO</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <a href="buat-privacy-policy.html" class="btn btn-outline btn-sm">Generator Privacy Policy</a>
+        <a href="terms-of-service.html" class="btn btn-outline btn-sm">Lihat Halaman Publik</a>
+        <a href="index.html" class="btn btn-primary btn-sm">&larr; Beranda</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="privacy-page-main">
+    <div class="container">
+      <div class="generator-header">
+        <span class="section-tag">GOOGLE PLAY CONSOLE • STATUS PEDAGANG &amp; PERSYARATAN LAYANAN</span>
+        <h1 class="section-title">Pembuat <span class="text-gradient">Persyaratan Layanan</span> Tingkat Aplikasi</h1>
+        <p class="section-subtitle" style="max-width: 820px;">
+          Dirancang khusus untuk mengisi kolom <strong>URL Persyaratan Layanan (Terms of Service)</strong> pada menu <em>Status pedagang dan Persyaratan Layanan tingkat aplikasi</em> di Google Play Console: menghasilkan halaman web publik ber-SSL, tidak dapat diedit, bebas akses global, dan <strong>berlaku khusus untuk nama aplikasi Anda</strong>.
+        </p>
+      </div>
+
+      <div class="generator-grid">
+        <!-- Left Column: Configuration Form -->
+        <aside class="generator-panel">
+          <h3>Detail Aplikasi &amp; Status Pedagang</h3>
+          <p class="panel-sub">Isi nama aplikasi agar dokumen berlaku spesifik untuk aplikasi tersebut.</p>
+
+          <form id="tos-gen-form" onsubmit="return false;">
+            <div class="form-group">
+              <label for="tos-game">Nama Game / Aplikasi Android</label>
+              <input type="text" id="tos-game" placeholder="Contoh: Legend of Pegadingan: Eternal Run" value="" />
+            </div>
+
+            <div class="form-group">
+              <label for="tos-pkg">Package Name / Application ID (Opsional)</label>
+              <input type="text" id="tos-pkg" placeholder="Contoh: com.gawedewestudio.pegadingan" value="" />
+            </div>
+
+            <div class="form-group">
+              <label for="tos-lang">Bahasa Dokumen</label>
+              <select id="tos-lang">
+                <option value="en" selected>English (Rekomendasi Global Google Play)</option>
+                <option value="both">Bilingual (English + Bahasa Indonesia)</option>
+                <option value="id">Bahasa Indonesia Saja</option>
+              </select>
+            </div>
+
+            <span class="gen-section-label">Status Pedagang &amp; Monetisasi Aplikasi</span>
+            <div class="checkbox-grid">
+              <label class="check-card">
+                <input type="checkbox" id="tos-trader" checked />
+                <span>
+                  <span class="check-card-title">Status Pedagang (Trader Status) Berlaku</span>
+                  <span class="check-card-desc">Sesuai pilihan "Ya, status pedagang saya berlaku untuk aplikasi ini" di Google Play Console.</span>
+                </span>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" id="tos-ads" checked />
+                <span>
+                  <span class="check-card-title">Menampilkan Iklan (AdMob / Unity Ads)</span>
+                  <span class="check-card-desc">Sertakan klausul penayangan iklan pihak ketiga di dalam game.</span>
+                </span>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" id="tos-iap" />
+                <span>
+                  <span class="check-card-title">Pembelian Dalam Aplikasi (In-App Purchases)</span>
+                  <span class="check-card-desc">Sertakan klausul item virtual, Google Play Billing, &amp; kebijakan refund konsumen (termasuk EEA/UK).</span>
+                </span>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" id="tos-online" />
+                <span>
+                  <span class="check-card-title">Fitur Online / Leaderboard / Multiplayer</span>
+                  <span class="check-card-desc">Sertakan aturan etika bermain (Fair Play) pada fitur daring.</span>
+                </span>
+              </label>
+            </div>
+
+            <span class="gen-section-label">Identitas Pedagang / Developer</span>
+            <div class="form-group">
+              <label for="tos-dev">Nama Studio / Pedagang</label>
+              <input type="text" id="tos-dev" value="Gawe Dewe Studio (Irvan Nuari Nugroho)" />
+            </div>
+
+            <div class="form-group">
+              <label for="tos-email">Email Dukungan Pelanggan</label>
+              <input type="email" id="tos-email" value="irvannuarinugroho@gmail.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="tos-phone">Nomor Telepon / WhatsApp Dukungan</label>
+              <input type="text" id="tos-phone" value="+62 811-1122-590" />
+            </div>
+
+            <div class="form-group">
+              <label for="tos-date">Tanggal Berlaku (Effective Date)</label>
+              <input type="date" id="tos-date" />
+            </div>
+          </form>
+        </aside>
+
+        <!-- Right Column: Shareable URL + Live Preview -->
+        <div>
+          <div class="export-box">
+            <h4>URL Persyaratan Layanan Siap Tempel di Google Play Console</h4>
+            <p>
+              Tempelkan URL di bawah ke kolom <strong>Persyaratan Layanan (<code>https://example.com/terms</code>)</strong> di Google Play Console setelah Anda melakukan <em>Push</em> ke GitHub Pages!
+            </p>
+
+            <div class="url-copy-row">
+              <input type="text" id="generated-tos-url" readonly aria-label="Generated Terms of Service URL" />
+              <button type="button" id="copy-tos-url-btn" class="btn btn-primary btn-sm">Salin Link URL</button>
+            </div>
+
+            <div class="export-actions-row">
+              <a id="open-tos-url" href="terms-of-service.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                Buka Halaman Hasil &nearr;
+              </a>
+              <button type="button" id="download-tos-html-btn" class="btn btn-outline btn-sm">
+                Download File .HTML Mandiri
+              </button>
+              <button type="button" id="copy-tos-text-btn" class="btn btn-outline btn-sm">
+                Salin Teks Dokumen
+              </button>
+              <span id="tos-copy-toast" class="toast-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <!-- Live Document Preview -->
+          <article class="policy-paper preview-paper">
+            <span class="policy-header-badge">LIVE PREVIEW PERSYARATAN LAYANAN</span>
+            <h1 id="tos-preview-title">Terms of Service</h1>
+            <div class="policy-meta-bar" id="tos-preview-meta"></div>
+            <div class="policy-content" id="tos-preview-content"></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/logo.png" alt="Logo Gawe Dewe Studio" class="footer-logo" />
+        <div>
+          <div class="footer-title">Gawe Dewe Studio — Irvan Nuari Nugroho</div>
+          <p class="footer-tagline">App-Level Terms of Service Generator.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Beranda Studio</a>
+        <a href="terms-of-service.html">Terms of Service Umum</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="buat-privacy-policy.html">Generator Privacy Policy</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Gawe Dewe Studio &bull; Irvan Nuari Nugroho.</p>
+    </div>
+  </footer>
+
+  <script src="js/terms.js"></script>
+</body>
+</html>
