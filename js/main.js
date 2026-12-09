@@ -157,10 +157,14 @@ function initHeroParticles() {
 /* Portfolio Rendering & Filtering */
 function initPortfolioFilters() {
   const countAll = document.getElementById("count-all");
+  const countNew = document.getElementById("count-new");
   const countUnity = document.getElementById("count-unity");
   const countRoblox = document.getElementById("count-roblox");
 
   if (countAll) countAll.textContent = PORTFOLIO_GAMES.length;
+  if (countNew) {
+    countNew.textContent = PORTFOLIO_GAMES.filter((g) => g.isNew).length;
+  }
   if (countUnity) {
     countUnity.textContent = PORTFOLIO_GAMES.filter((g) => g.engine === "Unity").length;
   }
@@ -189,22 +193,36 @@ function renderPortfolio(filter) {
   const filtered =
     filter === "all"
       ? PORTFOLIO_GAMES
+      : filter === "new"
+      ? PORTFOLIO_GAMES.filter((game) => game.isNew)
       : PORTFOLIO_GAMES.filter((game) => game.engine === filter);
 
   grid.innerHTML = filtered
     .map((game) => {
       const engineClass = game.engine === "Unity" ? "engine-unity" : "engine-roblox";
+      const cardNewClass = game.isNew ? "game-card-new" : "";
+      const statusNewClass = game.isNew ? "status-pill-new" : "";
+      const isContain = game.imageFit === "contain";
+      const thumbWrapClass = isContain ? "game-thumb-wrap thumb-contain-mode" : "game-thumb-wrap";
+      const blurBackdrop = isContain
+        ? `<div class="thumb-blur-bg" style="background-image: url('${escapeHtml(game.image)}')" aria-hidden="true"></div>`
+        : "";
+      const iconCorner = game.iconBadge
+        ? `<img src="${escapeHtml(game.iconBadge)}" alt="" class="game-corner-icon" loading="lazy" />`
+        : "";
       const tagsHtml = game.tech
         .slice(0, 3)
         .map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`)
         .join("");
 
       return `
-        <article class="game-card" tabindex="0" role="button" aria-label="Lihat detail ${escapeHtml(game.title)}" data-game-id="${escapeHtml(game.id)}">
-          <div class="game-thumb-wrap">
+        <article class="game-card ${cardNewClass}" tabindex="0" role="button" aria-label="Lihat detail ${escapeHtml(game.title)}" data-game-id="${escapeHtml(game.id)}">
+          <div class="${thumbWrapClass}">
+            ${blurBackdrop}
             <img src="${escapeHtml(game.image)}" alt="${escapeHtml(game.title)}" class="game-thumb" loading="lazy" />
             <span class="engine-pill ${engineClass}">${escapeHtml(game.engine)}</span>
-            <span class="status-pill">${escapeHtml(game.status)}</span>
+            <span class="status-pill ${statusNewClass}">${escapeHtml(game.status)}</span>
+            ${iconCorner}
           </div>
           <div class="game-body">
             <div class="game-meta">
@@ -215,7 +233,7 @@ function renderPortfolio(filter) {
             <p class="game-summary">${escapeHtml(game.summary)}</p>
             <div class="game-footer">
               <div class="tech-tags">${tagsHtml}</div>
-              <span class="game-detail-btn">Detail Game &rarr;</span>
+              <span class="game-detail-btn">Detail &amp; Main &rarr;</span>
             </div>
           </div>
         </article>
@@ -241,8 +259,43 @@ function openGameModal(gameId) {
   const modal = document.getElementById("game-modal");
   if (!game || !modal) return;
 
-  document.getElementById("modal-img").src = game.image;
-  document.getElementById("modal-img").alt = game.title;
+  const modalImg = document.getElementById("modal-img");
+  const modalMedia = modalImg.closest(".modal-media");
+  modalImg.src = game.image;
+  modalImg.alt = game.title;
+  modalMedia.classList.toggle("modal-media-contain", game.imageFit === "contain");
+
+  // Populate interactive screenshot gallery if multiple shots exist
+  const galleryEl = document.getElementById("modal-gallery");
+  const shots = Array.isArray(game.gallery) && game.gallery.length > 1 ? game.gallery : [];
+  if (galleryEl) {
+    if (shots.length > 1) {
+      galleryEl.hidden = false;
+      galleryEl.innerHTML = shots
+        .map(
+          (src, idx) => `
+            <button type="button" class="modal-shot-btn ${idx === 0 ? "active" : ""}" data-shot-src="${escapeHtml(src)}" aria-label="Lihat screenshot ${idx + 1}">
+              <img src="${escapeHtml(src)}" alt="Screenshot ${idx + 1}" loading="lazy" />
+            </button>
+          `
+        )
+        .join("");
+
+      galleryEl.querySelectorAll(".modal-shot-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          galleryEl.querySelectorAll(".modal-shot-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          modalImg.src = btn.dataset.shotSrc;
+          // Square icons or portrait mobile shots look best contained cleanly in modal
+          modalMedia.classList.add("modal-media-contain");
+        });
+      });
+    } else {
+      galleryEl.hidden = true;
+      galleryEl.innerHTML = "";
+    }
+  }
+
   document.getElementById("modal-engine").textContent = `${game.engine} • ${game.platform}`;
   document.getElementById("modal-genre").textContent = game.genre;
   document.getElementById("modal-year").textContent = game.year;
@@ -267,7 +320,7 @@ function openGameModal(gameId) {
     playLink.onclick = () => closeGameModal();
   } else {
     playLink.setAttribute("target", "_blank");
-    playLink.textContent = "Mainkan / Buka Halaman Game →";
+    playLink.textContent = game.playLabel || "Mainkan / Buka di itch.io →";
     playLink.onclick = null;
   }
 
