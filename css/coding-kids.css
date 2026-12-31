@@ -1,0 +1,694 @@
+/* ==========================================================================
+   GAWE DEWE STUDIO — ARENA LATIHAN CODING GAME ANAK
+   ========================================================================== */
+
+.kids-main {
+  padding: 6.8rem 0 4.5rem;
+  min-height: 100vh;
+}
+
+.kids-hero-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+  padding: 1.4rem 1.75rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.12) 0%, rgba(18, 23, 36, 0.94) 65%);
+  border: 1px solid var(--border-gold);
+}
+
+.kids-hero-bar h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+
+.kids-hero-bar p {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.kids-progress-pill {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(8, 10, 15, 0.85);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  padding: 0.65rem 1.15rem;
+  border-radius: 14px;
+}
+
+.progress-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.progress-stat strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--gold-400);
+  line-height: 1.1;
+}
+
+.progress-stat span {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.sound-toggle-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  border-radius: 10px;
+  padding: 0.5rem 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.sound-toggle-btn:hover {
+  border-color: var(--gold-400);
+}
+
+/* Mode Switch Tabs */
+.mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.65rem;
+}
+
+.mode-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-tab-btn:hover {
+  border-color: rgba(250, 204, 21, 0.45);
+  color: var(--text-main);
+}
+
+.mode-tab-btn.active {
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  color: #090a0f;
+  border-color: transparent;
+  box-shadow: var(--shadow-gold);
+}
+
+.mode-panel[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   MODE 1: BLOCK & SCRIPT PUZZLE ARENA
+   ========================================================================== */
+.level-selector-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.35rem;
+}
+
+.level-chip {
+  padding: 0.48rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.level-chip:hover {
+  border-color: var(--gold-400);
+  color: var(--text-main);
+}
+
+.level-chip.active {
+  background: rgba(250, 204, 21, 0.18);
+  border-color: var(--gold-400);
+  color: var(--gold-400);
+}
+
+.level-chip.completed::after {
+  content: ' ★';
+  color: var(--gold-400);
+}
+
+.puzzle-arena-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr 330px;
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.arena-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.level-mission-box {
+  margin-bottom: 1rem;
+}
+
+.level-mission-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.level-badge-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gold-400);
+  text-transform: uppercase;
+}
+
+.coin-counter-badge {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fef08a;
+  background: rgba(250, 204, 21, 0.14);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.level-mission-box h2 {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  margin-bottom: 0.25rem;
+}
+
+.level-mission-box p {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.canvas-stage-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(250, 204, 21, 0.35);
+  background: #0d1320;
+  margin-bottom: 1rem;
+}
+
+#puzzle-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stage-status-banner {
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(8, 10, 15, 0.75);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.stage-status-banner.win {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #6ee7b7;
+}
+
+.stage-status-banner.fail {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #fca5a5;
+}
+
+/* Middle Column: Block Toolbox & Workspace */
+.toolbox-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toolbox-hint {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.command-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.58rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.cmd-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.cmd-btn:active {
+  transform: translateY(0);
+}
+
+.cmd-move {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.cmd-turn {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.cmd-jump {
+  background: #ea580c;
+  color: #ffffff;
+}
+
+.cmd-loop {
+  background: #d97706;
+  color: #090a0f;
+}
+
+.target-loop-notice {
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px dashed var(--gold-400);
+  font-size: 0.8rem;
+  color: var(--gold-400);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.exit-loop-btn {
+  background: var(--gold-400);
+  color: #090a0f;
+  border: none;
+  border-radius: 6px;
+  padding: 0.22rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.program-list {
+  min-height: 230px;
+  max-height: 360px;
+  overflow-y: auto;
+  background: rgba(7, 9, 14, 0.85);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.empty-program-msg {
+  margin: auto;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  padding: 2rem 1rem;
+}
+
+.prog-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  border: 2px solid transparent;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.prog-block.executing {
+  border-color: #fef08a;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
+  transform: translateX(4px);
+}
+
+.prog-block-move { background: rgba(37, 99, 235, 0.85); }
+.prog-block-turn { background: rgba(124, 58, 237, 0.85); }
+.prog-block-jump { background: rgba(234, 88, 12, 0.88); }
+
+.prog-loop-box {
+  background: rgba(217, 119, 6, 0.16);
+  border: 2px solid rgba(250, 204, 21, 0.5);
+  border-radius: 11px;
+  padding: 0.55rem;
+}
+
+.prog-loop-box.active-target {
+  border-color: #fef08a;
+  background: rgba(250, 204, 21, 0.22);
+}
+
+.prog-loop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--gold-400);
+  margin-bottom: 0.45rem;
+}
+
+.loop-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.loop-count-select {
+  background: #090b10;
+  color: var(--gold-400);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  border-radius: 6px;
+  padding: 0.12rem 0.35rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.loop-insert-btn {
+  background: rgba(250, 204, 21, 0.2);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #fef08a;
+  border-radius: 6px;
+  padding: 0.15rem 0.48rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prog-loop-children {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  padding-left: 0.65rem;
+  border-left: 2px dashed rgba(250, 204, 21, 0.45);
+  min-height: 30px;
+}
+
+.loop-empty-hint {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  padding: 0.25rem 0;
+}
+
+.del-block-btn {
+  background: rgba(0, 0, 0, 0.28);
+  border: none;
+  color: #ffffff;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.del-block-btn:hover {
+  background: rgba(239, 68, 68, 0.85);
+}
+
+.run-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.btn-run {
+  flex: 1;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(34, 197, 94, 0.28);
+}
+
+.btn-run:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+/* Right Column: Real Unity C# & Roblox Luau Preview */
+.code-lang-tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.code-tab {
+  flex: 1;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.code-tab.active {
+  background: rgba(250, 204, 21, 0.16);
+  border-color: var(--gold-400);
+  color: var(--gold-400);
+}
+
+.real-code-viewer {
+  background: #07090e;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+  overflow-x: auto;
+  min-height: 240px;
+  white-space: pre;
+}
+
+.code-edu-tip {
+  margin-top: 0.9rem;
+  padding: 0.85rem;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.code-edu-tip strong {
+  color: var(--sky-400);
+}
+
+/* ==========================================================================
+   MODE 2: MINI GAME MAKER SANDBOX (EXPERIMENT VARIABLES)
+   ========================================================================== */
+.sandbox-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.slider-group {
+  margin-bottom: 1rem;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.slider-val {
+  font-family: var(--font-mono);
+  color: var(--gold-400);
+}
+
+.slider-group input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold-400);
+  cursor: pointer;
+}
+
+.color-swatches {
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+}
+
+.swatch-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.swatch-btn.active {
+  border-color: #ffffff;
+  transform: scale(1.15);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+.sandbox-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #080c16;
+  border: 2px solid rgba(250, 204, 21, 0.38);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+}
+
+#sandbox-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.touch-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.touch-pad-left {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.touch-btn {
+  padding: 0.7rem 1.25rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.touch-btn:active {
+  background: rgba(250, 204, 21, 0.25);
+  border-color: var(--gold-400);
+}
+
+.kids-cta-banner {
+  margin-top: 2.8rem;
+  padding: 2rem 2.2rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.14) 0%, rgba(19, 23, 35, 0.95) 65%);
+  border: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.kids-cta-banner h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  margin-bottom: 0.3rem;
+}
+
+.kids-cta-banner p {
+  color: var(--text-secondary);
+  max-width: 660px;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 1120px) {
+  .puzzle-arena-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .code-preview-col {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 860px) {
+  .puzzle-arena-grid,
+  .sandbox-grid {
+    grid-template-columns: 1fr;
+  }
+}

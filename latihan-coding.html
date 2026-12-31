@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arena Latihan Coding Game Anak — Gawe Dewe Studio</title>
+  <meta name="description" content="Belajar logika coding game interaktif untuk anak &amp; pemula di Gawe Dewe Studio! Susun blok perintah, lihat kode asli C# Unity &amp; Luau Roblox, dan buat mini-game sendiri." />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/coding-kids.css" />
+</head>
+<body>
+  <div class="ambient-glow ambient-glow-top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-mid" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Kembali ke Gawe Dewe Studio">
+        <img src="assets/images/logo.png" alt="Logo Gawe Dewe Studio" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">GAWE DEWE</span>
+          <span class="brand-sub">KIDS CODING LAB</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <button type="button" id="sound-toggle" class="sound-toggle-btn" aria-pressed="true">&#128266; Suara: ON</button>
+        <a href="index.html#les-privat" class="btn btn-primary btn-sm">Daftar Les Privat</a>
+        <a href="index.html" class="btn btn-outline btn-sm">&larr; Beranda</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="kids-main">
+    <div class="container">
+      <!-- Top Welcome & Progress Bar -->
+      <div class="kids-hero-bar">
+        <div>
+          <span class="section-tag" style="margin-bottom: 0.25rem;">GAWE DEWE CODING PLAYGROUND</span>
+          <h1>Arena Latihan <span class="text-gradient">Coding Game Anak</span> &#127918;</h1>
+          <p>Belajar logika pemrograman game sambil bermain! Susun perintah robot atau ubah variabel game seperti developer <strong>Unity</strong> &amp; <strong>Roblox</strong> sungguhan.</p>
+        </div>
+
+        <div class="kids-progress-pill">
+          <div class="progress-stat">
+            <strong id="completed-levels-count">0 / 6</strong>
+            <span>Level Tamat</span>
+          </div>
+          <div class="progress-stat">
+            <strong id="total-stars-count">0 &#9733;</strong>
+            <span>Total Bintang</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Interactive Mode Tabs -->
+      <div class="mode-tabs" role="tablist" aria-label="Pilih Mode Latihan Coding">
+        <button type="button" class="mode-tab-btn active" data-mode="puzzle" role="tab" aria-selected="true">
+          &#129302; Mode 1: Misi Logika Robot (6 Level)
+        </button>
+        <button type="button" class="mode-tab-btn" data-mode="sandbox" role="tab" aria-selected="false">
+          &#128640; Mode 2: Eksperimen Variabel Game (Sandbox)
+        </button>
+      </div>
+
+      <!-- ====================================================================
+           MODE 1: PUZZLE CODING 6 LEVEL
+           ==================================================================== -->
+      <section id="panel-puzzle" class="mode-panel">
+        <!-- Level Chips -->
+        <div class="level-selector-bar" id="level-selector-bar" aria-label="Pilih Level"></div>
+
+        <div class="puzzle-arena-grid">
+          <!-- Column 1: Game World Canvas -->
+          <div class="arena-card">
+            <div class="level-mission-box">
+              <div class="level-mission-top">
+                <span class="level-badge-tag" id="lvl-tag">LEVEL 1</span>
+                <span class="coin-counter-badge" id="coin-status">Koin: 0 / 1</span>
+              </div>
+              <h2 id="lvl-title">Langkah Pertama</h2>
+              <p id="lvl-desc">Bantu Bobo si Robot mengambil koin emas dan mencapai Portal Bintang!</p>
+            </div>
+
+            <div class="canvas-stage-wrap">
+              <canvas id="puzzle-canvas" width="480" height="480"></canvas>
+            </div>
+
+            <div class="stage-status-banner" id="stage-status">
+              <span>Klik tombol perintah untuk menyusun kode!</span>
+              <button type="button" id="next-level-btn" class="btn btn-primary btn-sm" hidden>Level Berikutnya &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Column 2: Command Blocks & Program Workspace -->
+          <div class="arena-card">
+            <div class="toolbox-title">
+              <span>1. Pilih Blok Perintah</span>
+              <span class="toolbox-hint">Klik untuk menambah</span>
+            </div>
+
+            <div class="command-palette">
+              <button type="button" class="cmd-btn cmd-move" data-cmd="forward">&#11014;&#65039; Maju()</button>
+              <button type="button" class="cmd-btn cmd-turn" data-cmd="left">&#8617;&#65039; BelokKiri()</button>
+              <button type="button" class="cmd-btn cmd-turn" data-cmd="right">&#8618;&#65039; BelokKanan()</button>
+              <button type="button" class="cmd-btn cmd-jump" data-cmd="jump">&#9889; Lompat()</button>
+              <button type="button" class="cmd-btn cmd-loop" data-cmd="loop">&#128257; Ulangi (Loop)</button>
+            </div>
+
+            <div id="loop-target-banner" class="target-loop-notice" hidden>
+              <span>&#128257; Sedang mengisi perintah <strong>di dalam Loop</strong></span>
+              <button type="button" id="exit-loop-target" class="exit-loop-btn">Selesai Isi Loop</button>
+            </div>
+
+            <div class="toolbox-title">
+              <span>2. Susunan Kodemu (<span id="block-count">0</span> blok)</span>
+              <span class="toolbox-hint" id="ideal-blocks-hint">Target 3&#9733;: &le; 3 blok</span>
+            </div>
+
+            <div class="program-list" id="program-list">
+              <div class="empty-program-msg">Belum ada perintah.<br />Klik tombol biru/ungu/oranye di atas untuk mulai menyusun kode!</div>
+            </div>
+
+            <div class="run-controls-row">
+              <button type="button" id="run-code-btn" class="btn btn-run">&#9654; Jalankan Kode!</button>
+              <button type="button" id="reset-stage-btn" class="btn btn-outline">Ulang Posisi</button>
+              <button type="button" id="clear-code-btn" class="btn btn-outline">Hapus Semua</button>
+            </div>
+          </div>
+
+          <!-- Column 3: Real C# & Luau Code Translator -->
+          <div class="arena-card code-preview-col">
+            <div class="toolbox-title">
+              <span>3. Kode Asli di Game Engine</span>
+            </div>
+
+            <div class="code-lang-tabs">
+              <button type="button" class="code-tab active" data-codelang="csharp">Unity (C#)</button>
+              <button type="button" class="code-tab" data-codelang="luau">Roblox (Luau)</button>
+            </div>
+
+            <pre class="real-code-viewer" id="real-code-viewer"></pre>
+
+            <div class="code-edu-tip" id="code-edu-tip">
+              <strong>Tahukah Kamu?</strong> Di <strong>Unity Engine</strong>, setiap perintah diakhiri tanda titik koma <code>;</code>, sedangkan di <strong>Roblox Studio (Luau)</strong> perulangan ditutup dengan kata <code>end</code>!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MODE 2: MINI GAME MAKER SANDBOX
+           ==================================================================== -->
+      <section id="panel-sandbox" class="mode-panel" hidden>
+        <div class="sandbox-grid">
+          <!-- Left: Variable Inspector -->
+          <div class="arena-card">
+            <span class="level-badge-tag">GAME INSPECTOR</span>
+            <h2 style="font-family: var(--font-display); font-size: 1.35rem; margin: 0.25rem 0 0.4rem;">Ubah Variabel Game-mu!</h2>
+            <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1.2rem;">
+              Geser nilai variabel di bawah ini dan lihat bagaimana kecepatan, lompatan, gravitasi, hingga jumlah bintang di dalam game langsung berubah secara nyata!
+            </p>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>Kecepatan Gerak (<code>playerSpeed</code>)</span>
+                <span class="slider-val" id="val-speed">6</span>
+              </div>
+              <input type="range" id="var-speed" min="2" max="14" step="1" value="6" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>Tinggi Lompatan (<code>jumpForce</code>)</span>
+                <span class="slider-val" id="val-jump">12</span>
+              </div>
+              <input type="range" id="var-jump" min="7" max="18" step="1" value="12" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>Gaya Gravitasi (<code>gravity</code>)</span>
+                <span class="slider-val" id="val-gravity">0.5</span>
+              </div>
+              <input type="range" id="var-gravity" min="0.2" max="1.0" step="0.1" value="0.5" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>Kecepatan Bintang Jatuh (<code>starSpeed</code>)</span>
+                <span class="slider-val" id="val-stars">3</span>
+              </div>
+              <input type="range" id="var-stars" min="1" max="8" step="1" value="3" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>Warna Karakter (<code>heroColor</code>)</span>
+              </div>
+              <div class="color-swatches" id="color-swatches">
+                <button type="button" class="swatch-btn active" data-color="#facc15" style="background: #facc15;" aria-label="Kuning Emas"></button>
+                <button type="button" class="swatch-btn" data-color="#38bdf8" style="background: #38bdf8;" aria-label="Biru Langit"></button>
+                <button type="button" class="swatch-btn" data-color="#34d399" style="background: #34d399;" aria-label="Hijau Zamrud"></button>
+                <button type="button" class="swatch-btn" data-color="#f472b6" style="background: #f472b6;" aria-label="Merah Muda"></button>
+              </div>
+            </div>
+
+            <pre class="real-code-viewer" id="sandbox-code-preview" style="min-height: 145px; margin-top: 1rem;"></pre>
+          </div>
+
+          <!-- Right: Live Playable Mini Game -->
+          <div class="arena-card">
+            <div class="level-mission-top" style="margin-bottom: 0.65rem;">
+              <span class="level-badge-tag">MINI GAME: TANGKAP BINTANG &amp; HINDARI METEOR!</span>
+              <button type="button" id="reset-sandbox-score" class="btn btn-outline btn-sm" style="padding: 0.3rem 0.75rem; font-size: 0.78rem;">Reset Skor</button>
+            </div>
+
+            <div class="sandbox-canvas-wrap">
+              <canvas id="sandbox-canvas" width="720" height="450"></canvas>
+            </div>
+
+            <div class="touch-controls">
+              <div class="touch-pad-left">
+                <button type="button" class="touch-btn" id="btn-left">&larr; Kiri (A)</button>
+                <button type="button" class="touch-btn" id="btn-right">Kanan (D) &rarr;</button>
+              </div>
+              <button type="button" class="touch-btn" id="btn-jump" style="background: rgba(250, 204, 21, 0.2); border-color: var(--gold-400); color: var(--gold-400);">
+                &#11014; Lompat (Spasi)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Call-to-Action for Parents & Kids -->
+      <div class="kids-cta-banner">
+        <div>
+          <h3>Seru Kan Merancang Logika &amp; Game Sendiri? &#127881;</h3>
+          <p>
+            Di kelas <strong>Les Private Gawe Dewe Studio</strong> bersama <strong>Kak Irvan Nuari Nugroho</strong>, adik-adik dan pemula bisa lanjut membuat dunia 3D, map Obby Roblox, maupun game Android sungguhan dari nol secara privat 1-on-1!
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+          <a href="index.html#les-privat" class="btn btn-primary">Lihat Paket Les Privat Unity &amp; Roblox</a>
+          <a href="https://wa.me/628111122590?text=Halo%20Kak%20Irvan%20(Gawe%20Dewe%20Studio)%2C%20anak%20saya%20sudah%20mencoba%20Arena%20Latihan%20Coding%20Game%20di%20website%20dan%20tertarik%20ikut%20Les%20Private..." target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Tanya Jadwal via WhatsApp &nearr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/logo.png" alt="Logo Gawe Dewe Studio" class="footer-logo" />
+        <div>
+          <div class="footer-title">Gawe Dewe Studio — Kids Coding Lab</div>
+          <p class="footer-tagline">Belajar Membuat Game dengan Unity Engine &amp; Roblox Studio.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Beranda Studio</a>
+        <a href="index.html#portofolio">Portofolio Game</a>
+        <a href="index.html#les-privat">Les Privat Anak &amp; Pemula</a>
+        <a href="index.html#kontak">Kontak</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Gawe Dewe Studio &bull; Irvan Nuari Nugroho.</p>
+    </div>
+  </footer>
+
+  <script src="js/coding-kids.js"></script>
+</body>
+</html>
